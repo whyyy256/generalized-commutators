@@ -1,0 +1,142 @@
+检索词记录  2026-12-19
+与 Lie_originality_review.md 配套。按查询批次分组，保留实际检索字符串，含探索性表述及可能无关的命中。报告中列明用于判断的出处。
+
+n1  "standard polynomial" matrix "nullity" fixed matrices kernel linear map Brassil Reichstein
+n2  "standard polynomial" "rank" evaluation low rank matrices alternator matrix rings bounds rank one
+n3  "ternary commutator" Pauli matrices Nambu bracket 4 algebra structure constants 2x2
+n4  "standard polynomial" alternating polynomial image 2 by 2 matrices s3 determinant traceless
+n5  Kostant standard polynomial Lie algebra rank 2k exterior powers commutator sheet nilpotent
+n6  capable Lie algebras class 2 dimension bound derived algebra rank symplectic Magidin odd order
+n7  Dixon Pressman generalized commutator nullity odd trace skew L Brassil Reichstein arxiv
+n8  "Generic Nullity of Generalized Commutators" odd theorem 1 characteristic Lin Tang
+n9  "The L'vov-Kaplansky Conjecture for Standard Polynomials" arxiv Miah proof
+n10  "standard polynomial" rank values commutator matrices invertible Amitsur Rowen generic division algebra
+n11  "capable" "class two" derived subalgebra bound center factor Lie algebras dimension arxiv Shamsaki
+n12  site:arxiv.org Magidin capability linear algebra vector spaces class two closed Jacobi bound
+
+r1  Brassil Reichstein nullity even arxiv generalized commutators theorem
+r2  generalized commutator matrices rank "standard polynomial" Dixon Pressman images constraints inverse linear combinations
+r3  "standard polynomials" "rank one" matrices rank of commutator values exterior algebra polynomial Amitsur
+r4  "Pauli matrices" 3-bracket Nambu 4-dimensional Curtright identity su(2) trilinear
+r5  "standard polynomial" "commutator subspace" Lie subspace dimension matrix π polynomial Kostant rank
+r6  site:arxiv.org "standard polynomials" Kaplansky Tang generalized commutator standard polynomial image Miah
+r7  "capable" class two dimension bound Johari m(m+3) derived subalgebra center rank formula lie algebras
+
+p1  "Brassil" "Reichstein" nullity matrices graph Euler trails standard polynomial site:arxiv.org/abs before:2025-01-01
+p2  "standard polynomial" "rank" matrix "generalized commutator" invertible argument rank one [A1|A2|A3] Pressman
+p3  "Pauli matrices" "Nambu" ternary bracket 3-algebra "identity" quantal algebras site:arxiv.org
+p4  "capable groups" rank "commutator map" forms extraspecial Heineken capable class two 2m+ rank
+p5  "standard polynomial" "rank" alternating form Lie algebras Kostant Amitsur Levitzki 2k sheets’, Kostant Wallach
+p6  polynomial identities standard alternating tensor exterior algebra "standard polynomial" subspace matrix low rank evaluations fixed argument rank inequality noncommutative rank coefficient Nisan
+p7  "rank" "standard polynomial" Nisan partial derivative matrix noncommutative determinant elementary operator length Grassmann algebra
+
+q1  Brassil Reichstein alternating matrix polynomial Eulerian graph theorem Brassil Youssin
+q2  "period" "trace" irreducible quantum channels gcd length words Kraus period cyclic decomposition
+q3  quantum Wielandt inequality periodic matrix subspace length exact powers grading arbitrary field Burnside irreducible matrix spaces gcd degrees of words
+q4  site:arxiv.org "quantum Wielandt" periodic decomposition matrix subspaces irreducible powers 2026
+q5  site:arxiv.org "simple modules" "point modules" periodic fat point modules finite dimensional irreducible representations graded algebras Le Bruyn
+q6  generic homogeneous relations noncommutative projective point modules truncated point scheme periodic generic number of relations more generators nonexistence
+q7  "generic" free associative algebra "finite dimensional representations" homogeneous relations number of relations representation variety random graded simple module generic
+
+a1  site:arxiv.org q commuting matrix pairs root of unity classification Chen Lu quantum plane simple representations modules quantum torus
+a2  site:arxiv.org Jordan plane representations Iyudu matrix plane simple modules positive characteristic Weyl algebra
+a3  site:arxiv.org two generators one quadratic relation classification Jordan plane quantum plane algebras isomorphism
+a4  "period" irreducible quantum channels cyclic resolution periods gcd Kraus operators Fagnola Carbone
+a5  "fat point modules" "period" simple modules graded algebras stabilizer Le Bruyn Bocklandt Van den Bergh
+a6  "quantum plane" "invertible commutator" quadratic forms two matrices q commuting trace arbitrary field
+
+b1  "linear syzygies" "exterior algebra" rank of skew forms quadrics Koszul syzygies decomposable rank bounds resonance
+b2  "capable" 2-step nilpotent Lie algebras "symplectic" non singular quotient class 3 Lie groups maximal rank brackets
+b3  "capable" nilpotent groups of class 2 dimension derived group bound Isaacs Heineken Nikolova Magidin quadratic
+b4  "standard polynomial" "commutators" Kostant sheets symmetric algebra wedge product Lie algebra  Amitsur Levitzki Kostant Wallach pfaffians arxiv
+b5  site:arxiv.org "ternary" "Pauli" Curtright Virasoro Witt 3 algebra su(2) operators quantal ternary brackets Nambu
+b6  "q-commuting" matrices variety Chen Lu representations quantum plane arxiv
+b7  "rank" "generalized commutators" linear combinations matrices [A,B,C] exterior powers invertible rank image bounds 标准多项式 广义交换子 秩
+
+k1  Kostant "sheets" alternating polynomials Lie algebra Pfaffians Wallach singular site:arxiv.org
+k2  "Ternary Virasoro-Witt Algebra" su(2) Curtright arxiv Nambu ternary
+k3  "Varieties of modules over the quantum plane" Chen Lu
+k4  "rank" Nisan noncommutative determinant Nisan coefficient matrices subsets lower bounds partial derivative rank ABP
+k5  "matrix spaces" "quantum Wielandt" eventual period matrix algebras over arbitrary fields algebraic proofs
+k6  "Lie algebras" "breadth" commutator space W subspace abelian subspace dimensions derived algebra nondegenerate form capable
+
+c1  matrix algebra generated by diagonal matrix simple spectrum digraph strongly connected graph Burnside Laffey Lawrence directed graph theorem
+c2  Rado theorem independent transversal matroids 1942 theorem linear subspaces representatives Hall
+c3  "irreducible" matrix pairs "commutator" no subset eigenvalues sums to zero additive Deligne Simpson problem
+c4  "generalized commutators" s_k matrices rank one low rank Pressman Dixon polynomial identity "rank one"
+c5  "generalized commutator" "invertible" standard polynomial commutes anticommutes matrices rank inequalities
+c6  "standard polynomial"  matrices "rank-one" Y. T. Miah slice Cauchy Euler trails 2611.00184 rank
+c7  "standard polynomial" image traceless matrices s4 arxiv Qiyue Tang 2026
+
+d1  "simple representations" graded algebras stabilizer representation scheme projective GLn C* periodicity Le Bruyn Van den Bergh graded matrix ring Azumaya
+d2  "finite dimensional simple modules" "graded" simple representations fat points multiplicity periodic finite GK graded prime ring Smith
+d3  representations "generic relations" quiver varieties homogeneous relations simple dimension vectors dominant representations with relations general coefficients number parameter count
+d4  "periodic point modules" noncommutative projective schemes graded algebras cyclic points roots generic algebra
+d5  "two" "quadratic" matrices homogeneous noncommutative invertible commutator matrix equation aA^2+bAB+cBA+dB^2 spectrum q root of unity Potter Wielandt
+d6  "dimension" "commutator space" matrix subspace W dimension of [V,V] irreducible matrices small commutators alternating forms bound
+d7  "Rado" 1942 A theorem on independence relations doi
+
+e1  "fat points" "stabilizer" graded central simple algebras Le Bruyn Bocklandt representations sklyanin graded necklace
+e2  site:arxiv.org "graded" "stabilizer" "fat points" simple representation Le Bruyn graded matrix algebra period
+e3  "graded" periodic "simple modules" fat points Clifford Sklyanin Le Bruyn arxiv representation projective equivalence dimension
+e4  "generalized commutator" trace form Pressman skew symmetric Brassil Lin 2609.06339 "alternating" Lemma 2.1
+e5  "standard polynomial" "alternating" Procesi exterior algebra matrix trace odd powers Kostant arxiv
+e6  "quantum plane" "quasi-commutative" Drazin Potter matrices root unity nonsingular block form arxiv
+e7  site:arxiv.org "Jordan plane" "irreducible modules" positive prime characteristic Benkart Lopes Ondrus Weyl
+
+f1  "graded" "simple representations" "Le Bruyn" graded orders projective trace preserving fat points stabilizers smooth cayley Hamilton
+f2  "The representation theory" "Benkart" "Ondrus" algebra Jordan plane simple modules arxiv
+f3  "Kostant" "equations for sheets" gamma exterior product even primitive Lie commutator pairing 2k arxiv 1309.7076
+f4  "PI" "standard polynomial" standard identity invertible values non-identity Amitsur generic division algebra invertible values over infinite field polynomial matrices
+f5  "graded matrix algebras" PI algebra "GK-dimension one" periodic homogeneous components Hilbert function finite dimensional simple generic
+f6  "Lie algebra" "capability" "Johari" derived subalgebra dimension d(d+3) bounds 2 class two arxiv epicenter generalized Heisenberg
+
+g1  "The local structure of graded representations" Bocklandt stabilizer trace gcd Lemma 4 pdf
+g2  "A parametric family of subalgebras of the Weyl algebra II" arxiv Benkart Lopes Ondrus prime characteristic
+g3  "Generalized Amitsur" "equations for sheets" site:emis.de OR site:sigma-journal.com
+g4  "invertible value" polynomial nonidentity full matrix algebra infinite field generic division algebra Amitsur arxiv
+g5  "Flanders" "extraction lemma" maximal rank matrices kernel image bounded rank linear spaces de Seguins Pazzis
+
+h1  "The Local Structure of Graded Representations" doi Symens Bocklandt 2005
+h2  site:arxiv.org power central polynomials image of a polynomial generic division algebra matrices invertible Amitsur Kanel Belov Malev Rowen
+h3  "Weyl algebra" positive characteristic Azumaya degree p^n Revoy rings center
+h4  "commuting" "commutator" "nilpotent" Jacobson lemma Kleinecke Shirokov matrices
+h5  "standard polynomial" "nilpotent" rank Lie subalgebra commutators Amitsur Levitzki standard identities abelian subspace bound matrix
+
+i1  "alternating trace form" "Generic Nullity" L orthogonal kernel skew trace pairing 2.1 Chen Lin Zhao Lemma
+i2  "Generic Nullity" "generalized commutators" positive characteristic counterexample Dixon conjecture kernel extension 2026 arxiv
+i3  "The L'vov-Kaplansky Conjecture for Standard Polynomials" Miah Hexagon erratum status arxiv
+i4  "rank-one" "elementary operator" length matrix rank amplification elementary maps rank one operators standard polynomial
+i5  "the standard polynomial" "rank" "invertible" evaluation commutator arguments matrix 最小秩 标准多项式 矩阵 交换子
+
+j1  "capable" "character degrees" p-groups of class 2 derived subgroup elementary abelian maximum irreducible degree character bound p-groups capability
+j2  "capability" "class two" "character degrees" groups rank of alternating bilinear forms derived subgroups symplectic p-groups central factor class 3 characters
+j3  "capable" nilpotent Lie algebra class two "index" rank alternating forms breadth coadjoint orbits contact generalized Heisenberg dimension derived
+j4  "derived subgroup" "character degrees" "class three" largest character degree G/Z(G) bounded |G'| p group commutator
+j5  nilpotent class 3 groups "character degrees" "central quotient" maximum degrees commutator subgroup |G'| class three bounds
+j6  "Nilpotent groups of class two that can appear as central quotient groups" rank bound capability group results
+j7  "capable" class 2 Lie algebra "epicenter" linear transformations exterior center Johari dimension upper bound "m" derived abstract 2025
+
+m1  "standard polynomial" "2 × 2 matrices" images s3 trilinear 2x2 matrix characteristic three multilinear Kanel Belov Malev Rowen
+m2  "generalized commutators" "2 × 2 matrices" Dixon Pressman three matrices kernel s3 3-bracket determinant
+m3  site:arxiv.org "images of multilinear polynomials" 2 by 2 matrices arbitrary field quadratically closed trace
+m4  "standard polynomial" "image" "s_3" Lvov matrices trace Kaplansky degree three Buzinski Winstanley
+m5  "The images of non-commutative polynomials" 2×2 Malev Rowen Kanel-Belov arxiv 2x2 images
+m6  site:mathoverflow.net "standard polynomials" matrices alternating sum invertible
+
+s1  Denis Serre standard polynomial ellipsoid 2 by 2 matrix Frobenius norm alternating map S3 generalized Böttcher Wenzel conjecture
+s2  "standard polynomials" "ellipsoid" Denis Serre matrices commutator exterior algebra S3 Frobenius norm inequality
+s3  "standard polynomial" norm third order "Serre" generalized commutator 2x2 Frobenius norm Böttcher
+s4  "standard polynomial" rank "Serre" generalized commutator matrices singular values critical rank input
+s5  "Non-commutative standard polynomials applied to matrices" Serre pdf 3 n=2 exterior
+s6  "Non-commutative standard polynomials applied to matrices" "rank" proof n=2 S3 Serre ellipsoid site:hal.science OR site:ens-lyon.fr OR site:arxiv.org
+
+z1  "Hadamard quotient" "inverse" matrix A inverse entrywise reciprocal birational dominant relative gain array map diagonal equivalence
+z2  Hadamard quotient matrix inverse birational noncommutative Cremona matrix inversion diagonal action Kontsevich entrywise inverse map determinant Hadamard ratio
+z3  "inverse" "relative gain array" prescribed matrix combined matrix Hadamard product transpose diagonal equivalence existence generic fibers
+z4  "trace" "cyclic" projective stabilizer simple representations graded Bocklandt Symens greatest common divisor graded matrix representations
+z5  "quantum Wielandt" invertible element k subspace words dimension bound  Sanz Perez Garcia Cirac invertible Kraus operator
+
+y1  "Bounds for the dimension of the center factor" Johari pdf preprint derived dimension m 2022 Lie algebra bound theorem m(m+3)/2
+y2  "Johari" "capable" "dimension of the center factor" class two generalized Heisenberg bound Lie arxiv dimension factor 2m 2025 2026
+y3  "Bounds for the dimension of the center factor" "capable" pdf sites.google.com filetype:pdf OR site:arxiv.org OR site:researchgate.net
