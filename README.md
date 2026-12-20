@@ -19,6 +19,18 @@ $$
 - 关心一般系数下的解，可先读[第八篇的循环点列](articles/Lie_application08.md)，再看[第九篇的循环分块](articles/Lie_application09.md)。
 - 关心底域的特征，可对照[第二篇](articles/Lie_application02.md)和[第十篇](articles/Lie_application10.md)。
 
+## Lean 4 形式化
+
+[逐篇证明索引](LEAN.md)列出十篇文章对应的 Lean 定理、假设和[尚未形式化的部分](LEAN.md#仍待形式化)。可从[任意子空间的秩界](Commutators/Joint.lean)、[十阶循环分块算例](Commutators/Ten.lean)或[一维交换子空间的正特征分类](Commutators/Directions.lean)开始。
+
+在仓库根目录使用 elan 运行以下命令，依次获取 Mathlib 缓存、构建[全部模块](Commutators.lean)、检查[公理依赖](Audit.lean)。
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
 ## 研究稿与计算验证
 
 根目录的研究稿与文章分别编号。下表按研究稿编号排列。
