@@ -76,7 +76,7 @@ private theorem moves {C X : End K V} (h : C*X = -(X*C)) (r : K) (n : ℕ) :
 variable [FiniteDimensional K V]
 
 omit [CharZero K] in
-private theorem layer_trace (C : End K V) (r : K) (n : ℕ)
+theorem layer_trace (C : End K V) (r : K) (n : ℕ)
     (h : ∀ x ∈ C.genEigenspace r n, C x ∈ C.genEigenspace r n) :
     trace K _ (C.restrict h) = r * (finrank K (C.genEigenspace r n) : K) := by
   have e : IsNilpotent (C.restrict h - algebraMap K _ r) := by

@@ -67,8 +67,8 @@ private theorem shear (X Y : Mat K d) (B : Fin n → Mat K d) (u v : Fin n → K
       AlternatingMap.map_update_self _ _ h1, Function.update_eq_self, ih]
     simp
 
-theorem leading_pair [NeZero d] (A : Fin (n+2) → Mat K d)
-    (hu : IsUnit (alt K (n+2) A)) :
+theorem leading_nonzero (A : Fin (n+2) → Mat K d)
+    (hu : alt K (n+2) A ≠ 0) :
     ∃ σ : Perm (Fin (n+2)), br (A (σ 0)) (A (σ (0 : Fin (n+1)).succ)) ≠ 0 := by
   by_cases h : ∀ i j, br (A i) (A j) = 0
   · have hc (i j) : Commute (A i) (A j) := sub_eq_zero.mp (h i j)
@@ -77,7 +77,7 @@ theorem leading_pair [NeZero d] (A : Fin (n+2) → Mat K d)
       change Fin.cons (A 0) (Fin.cons ((Fin.tail A) 0) (Fin.tail (Fin.tail A))) = A
       rw [Fin.cons_self_tail,Fin.cons_self_tail]
     apply False.elim
-    apply hu.ne_zero
+    apply hu
     have t := pair_front (K:=K) (A 0) (A (0 : Fin (n+1)).succ) B
       (fun _ => hc _ _) (fun _ => hc _ _)
     rw [e,h,zero_mul,smul_zero] at t
@@ -94,13 +94,18 @@ theorem leading_pair [NeZero d] (A : Fin (n+2) → Mat K d)
   rw [Perm.mul_apply,Perm.mul_apply,swap_apply_left,swap_apply_of_ne_of_ne (Fin.succ_ne_zero _).symm hz]
   simpa [τ] using hij
 
-private theorem reduce [NeZero d] (A : Fin (n+2) → Mat K d) (Z : Mat K d)
-    (hu : IsUnit (alt K (n+2) A)) (hl : OnLine A Z) :
-    ∃ (X Y : Mat K d) (B : Fin n → Mat K d),
-      br X Y = Z ∧ (∀ i, Commute X (B i)) ∧ (∀ i, Commute Y (B i)) ∧
-      OnLine B Z ∧ IsUnit (alt K n B) ∧ IsUnit Z ∧ (↑(n/2+1 : ℕ) : K) ≠ 0 ∧
+theorem leading_pair [NeZero d] (A : Fin (n+2) → Mat K d)
+    (hu : IsUnit (alt K (n+2) A)) :
+    ∃ σ : Perm (Fin (n+2)), br (A (σ 0)) (A (σ (0 : Fin (n+1)).succ)) ≠ 0 := by
+  exact leading_nonzero A hu.ne_zero
+
+theorem split_line (A : Fin (n+2) → Mat K d) (Z : Mat K d)
+    (hu : alt K (n+2) A ≠ 0) (hl : OnLine A Z) :
+    ∃ (X Y : Mat K d) (B : Fin n → Mat K d) (r : K) (s : ℤˣ),
+      r ≠ 0 ∧ br X Y = r • Z ∧ (∀ i, Commute X (B i)) ∧ (∀ i, Commute Y (B i)) ∧
+      OnLine B Z ∧ (↑(n/2+1 : ℕ) : K) • (br X Y * alt K n B) = s • alt K (n+2) A ∧
       ∀ W, (∀ i, Commute W (A i)) → Commute W X ∧ Commute W Y ∧ ∀ j, Commute W (B j) := by
-  obtain ⟨σ,hσ⟩ := leading_pair A hu
+  obtain ⟨σ,hσ⟩ := leading_nonzero A hu
   let T := A ∘ σ
   let X := T 0
   let Y := T (0 : Fin (n+1)).succ
@@ -132,28 +137,40 @@ private theorem reduce [NeZero d] (A : Fin (n+2) → Mat K d) (Z : Mat K d)
     rw [mul_sub,sub_mul,mul_add,add_mul,mul_smul_comm,mul_smul_comm,
       smul_mul_assoc,smul_mul_assoc,sub_eq_iff_eq_add.mp t,smul_sub]
     abel
-  have ht : IsUnit (alt K (n+2) (front X (front Y B))) := by
+  have ht : alt K (n+2) (front X (front Y B)) = Perm.sign σ • alt K (n+2) A := by
     unfold B
     rw [shear,he]
-    unfold T
-    rw [AlternatingMap.map_perm]
-    rcases Int.units_eq_one_or (Perm.sign σ) with h|h <;> simpa [h,Units.smul_def] using hu
+    exact AlternatingMap.map_perm _ _ _
   rw [pair_front X Y B hx hy, ← Nat.cast_smul_eq_nsmul K] at ht
-  have hn : (↑(n/2+1 : ℕ) : K) ≠ 0 := fun e => ht.ne_zero (by rw [e,zero_smul])
-  rw [unit_scale _ hn,unit_factors,hr,unit_scale _ hr0] at ht
   let U := Submodule.span K (Set.range A)
   have mem (i) : T i ∈ U := Submodule.subset_span ⟨σ i,rfl⟩
   have hm (i) : B i ∈ U := U.sub_mem (U.add_mem (mem _) (U.smul_mem _ (mem _)))
     (U.smul_mem _ (mem _))
-  refine ⟨r⁻¹ • X,Y,B,?_,fun i => (hx i).smul_left _,hy,
-    fun i j => extend_line hl (hm i) (hm j),ht.2,ht.1,hn,?_⟩
+  refine ⟨X,Y,B,r,Perm.sign σ,hr0,hr,hx,hy,fun i j => extend_line hl (hm i) (hm j),ht,?_⟩
+  intro W hw
+  have hw' (i) : Commute W (T i) := hw _
+  exact ⟨hw' _,hw' _,fun i =>
+    ((hw' _).add_right ((hw' _).smul_right _)).sub_right ((hw' _).smul_right _)⟩
+
+private theorem reduce [NeZero d] (A : Fin (n+2) → Mat K d) (Z : Mat K d)
+    (hu : IsUnit (alt K (n+2) A)) (hl : OnLine A Z) :
+    ∃ (X Y : Mat K d) (B : Fin n → Mat K d),
+      br X Y = Z ∧ (∀ i, Commute X (B i)) ∧ (∀ i, Commute Y (B i)) ∧
+      OnLine B Z ∧ IsUnit (alt K n B) ∧ IsUnit Z ∧ (↑(n/2+1 : ℕ) : K) ≠ 0 ∧
+      ∀ W, (∀ i, Commute W (A i)) → Commute W X ∧ Commute W Y ∧ ∀ j, Commute W (B j) := by
+  obtain ⟨X,Y,B,r,s,hr0,hr,hx,hy,hb,hv,hw⟩ := split_line A Z hu.ne_zero hl
+  have ht : IsUnit ((↑(n/2+1 : ℕ) : K) • (br X Y * alt K n B)) := by
+    rw [hv]
+    rcases Int.units_eq_one_or s with e|e <;> simpa [e,Units.smul_def] using hu
+  have hn : (↑(n/2+1 : ℕ) : K) ≠ 0 := fun e => ht.ne_zero (by rw [e,zero_smul])
+  rw [unit_scale _ hn,unit_factors,hr,unit_scale _ hr0] at ht
+  refine ⟨r⁻¹ • X,Y,B,?_,fun i => (hx i).smul_left _,hy,hb,ht.2,ht.1,hn,?_⟩
   · rw [br,smul_mul_assoc,mul_smul_comm,← smul_sub]
     change r⁻¹ • br X Y = _
     rw [hr,inv_smul_smul₀ hr0]
-  intro W hw
-  have hw' (i) : Commute W (T i) := hw _
-  exact ⟨(hw' _).smul_right _,hw' _,fun i =>
-    ((hw' _).add_right ((hw' _).smul_right _)).sub_right ((hw' _).smul_right _)⟩
+  intro W h
+  obtain ⟨e,f,g⟩ := hw W h
+  exact ⟨e.smul_right _,f,g⟩
 
 def Paired {a : ℕ} (P Q : Fin a → Mat K d) (Z : Mat K d) : Prop :=
   (∀ i j, br (P i) (P j) = 0) ∧ (∀ i j, br (Q i) (Q j) = 0) ∧

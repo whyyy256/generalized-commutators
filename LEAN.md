@@ -63,6 +63,39 @@ $$
 | [09 循环分块](articles/Lie_application09.md) | [Lengths](Commutators/Lengths.lean) · [Grading](Commutators/Grading.lean) · [Paths](Commutators/Paths.lean) · [Ten](Commutators/Ten.lean) · [Blocks](Commutators/Blocks.lean) | `size_shift`、`block_size`、`full_after`、`eventual_period` 给出块大小限制、块维数、张满性的传播和稳定界。`Ten.six` 和 `Ten.all_lengths` 核验十阶构造。`Blocks.bound` 在维数不等式假设下完成分拆上界。 |
 | [10 正特征分类](articles/Lie_application10.md) | [Weyl](Commutators/Weyl.lean) · [Reduction](Commutators/Reduction.lean) · [Classification](Commutators/Classification.lean) · [Directions](Commutators/Directions.lean) | `brackets_one_iff` 给出两两交换子空间恰为一维时的完整正特征判据。`line_singular` 处理特征零下的一维障碍。 |
 
+## 二元关系的完整阶数判据
+
+写 $F=aA^2+bAB+cBA+eB^2$，记 $D=ae-bc$，$T=\begin{pmatrix}c&e\\-a&-b\end{pmatrix}$。假设四个系数不全为零且 $d>0$。[Singular](Commutators/Singular.lean) 的 `binary_iff` 把此前分开的分支合在一起，对任意域都成立。
+
+| 条件 | 存在 $F=0$ 且 $[A,B]$ 可逆的 $d$ 阶解 |
+| --- | --- |
+| $D=0$ | 当且仅当 $b=c$ 且 $d$ 为偶数 |
+| $D\ne 0$ | 当且仅当 $T$ 非标量且 $T^d$ 为标量矩阵 |
+
+[WordTrace](Commutators/WordTrace.lean) 的 `binary_word_trace` 处理 $D\ne0$。如果 $T^m$ 非标量，则每个长为 $m$ 的词都无迹。证明在代数闭包中分开处理重根与不同根，再把迹等式拉回原域。`independent_four` 将第一篇末尾四个二次式的线性无关性结论推广到任意域。
+
+### 在同一关系下考察第二个二次式
+
+再给定 $G=fA^2+gAB+hBA+iB^2$。令 $Q,R$ 分别是 $F,G$ 代入交换变量后的二次型。记 $K_F,K_G$ 为两者的有序系数矩阵。底域取代数闭特征零域。
+
+1. 若存在 $Q(x,y)=0$ 但 $R(x,y)\ne0$ 的点，[Values](Commutators/Values.lean) 的 `all_squares` 给出了使 $G$ 等于任意指定矩阵的平方的解。
+2. 若不存在这样的点，[Observable](Commutators/Observable.lean) 的 `observable_iff` 对每一对满足 $F=0$ 的矩阵证明，$G$ 可逆等价于以下三项同时成立。普通交换子可逆，$K_G$ 不是 $K_F$ 的常数倍，两个系数矩阵的行列式不同时为零。
+3. `observable_binary` 把第二项中的普通交换子可逆性换成上表的条件，给出不再量化矩阵的存在判据。`anticommutator_binary` 取 $G=AB+BA$。这里用零点条件 `escape`，没有把多项式整除与零点条件的等价性当作公理。
+
+其中 `mixed_iff` 在任意域证明了 $X^2=0$ 时，$\mu XY+\nu YX$ 可逆当且仅当 $\mu\nu\ne0$ 且 $[X,Y]$ 可逆。`mixed_det` 另给出行列式的乘积分解。
+
+## 谱图与带权迹
+
+[Graph](Commutators/Graph.lean) 在 $C_l$ 已写成对角矩阵且对角元两两不同的基下工作。`Graph.projector` 由插值构造谱投影。`Graph.algebra_eq` 和 `Graph.algebra_dim` 给出生成代数的全部允许位置及其维数。`Graph.invariant_iff` 将共同不变子空间与对出边封闭的顶点集对应起来，`Graph.irreducible_iff` 据此证明不可约等价于强连通。`Graph.word_paths_dim` 和 `Graph.no_loop` 对固定长度成立，无须简单谱假设。
+
+[Weights](Commutators/Weights.lean) 中的投影取在整个广义特征空间上。`spectral_weight` 给出带权迹恒等式。`edge_factors` 证明若若干算子 $X\mapsto CX-qXC$ 的复合消去一个生成元，每个非零块的源、目标特征值 $t,r$ 都满足某个因子的 $r=qt$。
+
+[Phase](Commutators/Phase.lean) 的 `phase_sign` 在非零有限维复空间上证明，若 $C_l$ 可逆且所有非零块的谱比相位一致，该相位就是 $(-1)^{l-1}$。`reciprocal_obstruction` 排除了偶次情形下全部输入都满足 $2C^2A_i-5CA_iC+2A_iC^2=0$ 的可能。
+
+## 一维交换子空间的幂零障碍
+
+[Nilpotent](Commutators/Nilpotent.lean) 中 `central_nil` 在普通交换子的稳定像上限制两个输入。若交换子与它们都交换，在稳定像上就能把单位元表示成交换子，取迹推出稳定像维数为零。结合 `split_line` 的消元得到 `line_nilpotent`。特征零、$l\ge4$ 时，若普通交换子全在同一条直线上，则 $C_l$ 幂零。因此 `nonnil_two` 的下界二只需假设非幂零。
+
 ## 三条证明路线
 
 ### 第四篇的两个秩界
@@ -99,9 +132,17 @@ $$
 
 ## 仍待形式化
 
-- 第四篇秩界的普遍最优性构造，以及第五、六篇关于相位、Jordan 标准形、图与最大周期的其余推论。
-- 第七篇在 $6\le l\le15$ 时的最小维数下界，以及以非幂零替代可逆的加强。当前 `brackets_two` 只给出特征零、$l\ge4$、可逆条件下的统一下界二。
-- 第八篇由特定点列和方程过渡到 Zariski 一般系数的论证，以及其他阶数的完整存在性结论。
-- 第九篇一般系数的维数定理、微分满秩与轨道维数论证，以及从一般不可约输入到全部循环分块的归约。现有形式化分开处理固定输入的线性代数、具体构造和条件性的整数枚举。
+下表列出文章与研究稿的主要缺口。各项的已验证范围以相应 Lean 声明为准。
+
+| 部分 | 待完成的论证 |
+| --- | --- |
+| 文章 03、04 | 特征三时的恢复问题，秩界的一般最优性和取等结构 |
+| 文章 05、06 | 从核维数到具体 Jordan 相似变换，简单因子和强连通分量的一一对应，图周期与最大次数周期 |
+| 文章 07 | $6\le l\le15$ 时的下界 $\lfloor l/2\rfloor$。已有非幂零下界二和任意输入个数的上界构造 |
+| 文章 08、09 | Zariski 一般系数下的存在性、一般纤维与轨道维数、微分满秩、从不可约输入到循环分块的归约 |
+| 研究稿 02 | 通用代数、矩阵单位、中心与纤维、一般结合代数上的分类和所有次数的精确词空间维数 |
+| 研究稿 03、04 | 周期点计数、固定阶数的一般系数定理、精确稳定周期及其几何应用 |
+| 研究稿 05、06 | 按位置截断后的系数秩检验、对合、图周期、Jacobi 下界和补全算例的其余论证 |
+| 第二个二次式 | 零点与整除的等价性，全部秩和特征多项式的取值分类、幂迹逆问题 |
 
 公理依赖检查不能判定题意翻译是否准确，也不涉及文献原创性。核对假设时以链接中的 Lean 命题为准。

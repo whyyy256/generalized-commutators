@@ -23,7 +23,7 @@ private def rightCopy (K : Type*) [Field K] (p d : ℕ) : Mat K d →+* Mat K (p
   map_mul' X Y := by rw [← map_mul,← mul_kronecker_mul,one_mul]
   map_add' X Y := by rw [kronecker_add,map_add]
 
-private def leftCopy (K : Type*) [Field K] (p d : ℕ) : Mat K p →+* Mat K (p*d) where
+def leftCopy (K : Type*) [Field K] (p d : ℕ) : Mat K p →+* Mat K (p*d) where
   toFun X := reindexRingEquiv K finProdFinEquiv (X ⊗ₖ (1 : Mat K d))
   map_one' := by rw [one_kronecker_one,map_one]
   map_zero' := by rw [zero_kronecker,map_zero]

@@ -65,7 +65,7 @@ theorem repeated_size [NeZero d] (hs : p+p = c-b) (hp : p*p = a*e-b*c)
   have hn := ((unit_scale _ h0).mpr u).ne_zero
   exact hn (by rw [← h₁,hxy,hyy]; simp)
 
-private theorem scalar_power {S : Mat K 2} (h : (S-p • 1)*S = q • (S-p • 1))
+theorem scalar_power {S : Mat K 2} (h : (S-p • 1)*S = q • (S-p • 1))
     (n : ℕ) (hpq : p^n = q^n) (he : p=q → (n : K) = 0) : Scalar (S^n) := by
   have e (k : ℕ) : S^(k+1) = p^(k+1) • (1 : Mat K 2) +
       (∑ j ∈ Finset.range (k+1), p^j * q^(k-j)) • (S-p • 1) := by

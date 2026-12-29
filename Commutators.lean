@@ -26,3 +26,11 @@ public import Commutators.Paths
 public import Commutators.Ten
 public import Commutators.Relations
 public import Commutators.Directions
+public import Commutators.Singular
+public import Commutators.WordTrace
+public import Commutators.Values
+public import Commutators.Observable
+public import Commutators.Graph
+public import Commutators.Weights
+public import Commutators.Phase
+public import Commutators.Nilpotent
