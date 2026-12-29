@@ -59,7 +59,7 @@ $$
 | [05 共轭与谱](articles/Lie_application05.md) | [Trace](Commutators/Trace.lean) · [Spectrum](Commutators/Spectrum.lean) | `conjugation_sign` 证明当 $d$ 在底域中非零时，共同倍数只能是 $(-1)^{l-1}$。`jordan_layers` 在特征零、偶次且反交换时证明 $\lambda,-\lambda$ 两侧每一层广义特征空间维数相等。 |
 | [06 不可约与补全](articles/Lie_application06.md) | [Spectrum](Commutators/Spectrum.lean) · [Completion](Commutators/Completion.lean) | `irreducible_of_no_zero_subsum` 证明偶次谱无非空零和真子多重集时不可约。`completion_iff` 用迹配对给出偶次补全的充要条件。代码把自由输入放在首位，移动到末位只差排列符号。 |
 | [07 交换子空间的维数](articles/Lie_application07.md) | [Small](Commutators/Small.lean) · [Pair](Commutators/Pair.lean) · [Classification](Commutators/Classification.lean) · [Directions](Commutators/Directions.lean) | `alt_four` 与 `pair_front` 处理配对展开。特征零下，`brackets_upper` 给出任意 $l$ 的上界构造，`minimum_small` 证明 $2\le l\le5$ 且 $C_l$ 可逆时跨所有正阶数的最小维数。 |
-| [08 循环点列](articles/Lie_application08.md) | [Cubics](Commutators/Cubics.lean) · [Shifts](Commutators/Shifts.lean) · [Windows](Commutators/Windows.lean) | `cubic_two` 与 `cubic_three` 验证同一组三次方程的两种有理解。`solution_shift_iff` 给出任意置换加权移位的精确窗口条件。`obstructed` 在无限域构造特定超平面乘积系统，使 $s(N+1-m)>(l-1)N$ 时不存在相应长度的非零点列。 |
+| [08 循环点列](articles/Lie_application08.md) | [Cubics](Commutators/Cubics.lean) · [Shifts](Commutators/Shifts.lean) · [Windows](Commutators/Windows.lean) · [Successor](Commutators/Successor.lean) | `cubic_two` 与 `cubic_three` 验证同一组三次方程的两种有理解。`solution_shift_iff` 给出任意置换加权移位的精确窗口条件。`obstructed` 在无限域构造特定超平面乘积系统，使 $s(N+1-m)>(l-1)N$ 时不存在相应长度的非零点列。 |
 | [09 循环分块](articles/Lie_application09.md) | [Lengths](Commutators/Lengths.lean) · [Grading](Commutators/Grading.lean) · [Paths](Commutators/Paths.lean) · [Ten](Commutators/Ten.lean) · [Blocks](Commutators/Blocks.lean) | `size_shift`、`block_size`、`full_after`、`eventual_period` 给出块大小限制、块维数、张满性的传播和稳定界。`Ten.six` 和 `Ten.all_lengths` 核验十阶构造。`Blocks.bound` 在维数不等式假设下完成分拆上界。 |
 | [10 正特征分类](articles/Lie_application10.md) | [Weyl](Commutators/Weyl.lean) · [Reduction](Commutators/Reduction.lean) · [Classification](Commutators/Classification.lean) · [Directions](Commutators/Directions.lean) | `brackets_one_iff` 给出两两交换子空间恰为一维时的完整正特征判据。`line_singular` 处理特征零下的一维障碍。 |
 
@@ -74,15 +74,25 @@ $$
 
 [WordTrace](Commutators/WordTrace.lean) 的 `binary_word_trace` 处理 $D\ne0$。如果 $T^m$ 非标量，则每个长为 $m$ 的词都无迹。证明在代数闭包中分开处理重根与不同根，再把迹等式拉回原域。`independent_four` 将第一篇末尾四个二次式的线性无关性结论推广到任意域。
 
+[Units](Commutators/Units.lean) 处理研究稿 02 第五节。对非零含幺结合 $k$-代数 $R$，下列三件事等价。
+
+- 有 $X^2=0$ 且 $[X,Y]$ 可逆的元素对。
+- 存在保持单位元的嵌入 $M_2(k)\hookrightarrow R$。
+- 存在 $k$-代数 $S$ 使 $R\simeq M_2(S)$。
+
+`normalize_pair` 保留 $X$ 并构造 $Z^2=0$、$XZ+ZX=1$ 的 $Z$。`full_units` 验证四个矩阵单位的乘法表。这里取 $S$ 为四个矩阵单位的公共中心化子，`matrix_decomposition` 给出代数同构，`assemble_blocks` 和 `blocks_assemble` 逐向验证互逆性。两个等价命题分别是 `square_embedding`、`square_blocks`。
+
 ### 在同一关系下考察第二个二次式
 
 再给定 $G=fA^2+gAB+hBA+iB^2$。令 $Q,R$ 分别是 $F,G$ 代入交换变量后的二次型。记 $K_F,K_G$ 为两者的有序系数矩阵。底域取代数闭特征零域。
 
 1. 若存在 $Q(x,y)=0$ 但 $R(x,y)\ne0$ 的点，[Values](Commutators/Values.lean) 的 `all_squares` 给出了使 $G$ 等于任意指定矩阵的平方的解。
 2. 若不存在这样的点，[Observable](Commutators/Observable.lean) 的 `observable_iff` 对每一对满足 $F=0$ 的矩阵证明，$G$ 可逆等价于以下三项同时成立。普通交换子可逆，$K_G$ 不是 $K_F$ 的常数倍，两个系数矩阵的行列式不同时为零。
-3. `observable_binary` 把第二项中的普通交换子可逆性换成上表的条件，给出不再量化矩阵的存在判据。`anticommutator_binary` 取 $G=AB+BA$。这里用零点条件 `escape`，没有把多项式整除与零点条件的等价性当作公理。
+3. `observable_binary` 把第二项中的普通交换子可逆性换成上表的条件，给出不再量化矩阵的存在判据。`anticommutator_binary` 取 $G=AB+BA$。
+4. [Divisibility](Commutators/Divisibility.lean) 的 `scalar_dvd` 在二元多项式环里证明 $Q\mid R^2$ 当且仅当不存在第一项的点。只要求底域代数闭。若不整除，则 `diagonal_values`、`charpoly_values` 和 `rank_values` 分别给出任意对角矩阵、指定特征值多重集、从零到 $d$ 的每个秩。
+5. [Identity](Commutators/Identity.lean) 的 `observable_identity` 处理 $G=I_d$。当 $Q\nmid R^2$ 时总能取到。当 $Q\mid R^2$ 时充要条件为 $ae-bc=0$、$b=c$、$g=h$、$fi-gh\ne0$ 且 $d$ 偶。前两项也可写成 $\det K_F=0$ 且 $Q$ 的判别式为零，因为 $(b+c)^2-4ae=(b-c)^2-4(ae-bc)$。
 
-其中 `mixed_iff` 在任意域证明了 $X^2=0$ 时，$\mu XY+\nu YX$ 可逆当且仅当 $\mu\nu\ne0$ 且 $[X,Y]$ 可逆。`mixed_det` 另给出行列式的乘积分解。
+其中 `mixed_iff` 在任意域证明了 $X^2=0$ 时，$\mu XY+\nu YX$ 可逆当且仅当 $\mu\nu\ne0$ 且 $[X,Y]$ 可逆。`mixed_det` 另给出行列式的乘积分解。`mixed_scalar` 进一步证明，在 $X^2=0$ 下，指定非零标量矩阵能取到当且仅当 $\mu=\nu\ne0$ 且 $d$ 为偶数。
 
 ## 谱图与带权迹
 
@@ -91,6 +101,20 @@ $$
 [Weights](Commutators/Weights.lean) 中的投影取在整个广义特征空间上。`spectral_weight` 给出带权迹恒等式。`edge_factors` 证明若若干算子 $X\mapsto CX-qXC$ 的复合消去一个生成元，每个非零块的源、目标特征值 $t,r$ 都满足某个因子的 $r=qt$。
 
 [Phase](Commutators/Phase.lean) 的 `phase_sign` 在非零有限维复空间上证明，若 $C_l$ 可逆且所有非零块的谱比相位一致，该相位就是 $(-1)^{l-1}$。`reciprocal_obstruction` 排除了偶次情形下全部输入都满足 $2C^2A_i-5CA_iC+2A_iC^2=0$ 的可能。
+
+## 转置与反序
+
+[Joint](Commutators/Joint.lean) 的 `transpose_exact` 和 [Adjoint](Commutators/Adjoint.lean) 的 `adjoint_alt` 给出精确符号。若 $A_i^tD=D\sum_jP_{ij}A_j$，则
+$$
+C_l^tD=(-1)^{\binom l2}\det(P)DC_l.
+$$
+这里 $P$ 按行记录每个生成元的像。$D$ 可逆时，`adjoint_charpoly` 给出相应特征多项式等式。对称输入且 $C_l$ 可逆时，特征非二、$l\equiv2,3\pmod4$ 可用 `symmetric_even` 推出 $d$ 偶。特征二只需 $l\ge2$，`symmetric_rank_two` 即使在奇异情形下也保证秩为偶数。`reverse_relation` 给出任意次数的反序关系。
+
+## 延拓点列时的两道检验
+
+[Successor](Commutators/Successor.lean) 用 $m+1$ 表示关系次数。给定前 $m$ 个点，`contraction` 是新点需要满足的线性方程组 $M$。`infinite_points` 在任意域、$s<l$ 时从任意非零初段延拓出无限点列，只保证方程成立。若还要求新点避开超平面 $\ker H$，可归一化为 $H(v)=1$。`successor_iff` 证明可行性等价于 $M$ 限制到 $\ker H$ 后秩不变。`successor_dimension` 算出归一化解的平移方向空间维数为 $l-1-\operatorname{rank} M$。
+
+若系数空间对位置轮换稳定，且各步方程核恰为一维，`cyclic_period` 证明点列在射影意义下经过 $m+1$ 步回到原点。`return_bound` 证明连续 $l$ 点线性无关时，任何正返回时间都至少为 $l$。因此这一类解不可能同时满足次数小于 $l$ 和独立性窗口条件。
 
 ## 一维交换子空间的幂零障碍
 
@@ -140,9 +164,9 @@ $$
 | 文章 05、06 | 从核维数到具体 Jordan 相似变换，简单因子和强连通分量的一一对应，图周期与最大次数周期 |
 | 文章 07 | $6\le l\le15$ 时的下界 $\lfloor l/2\rfloor$。已有非幂零下界二和任意输入个数的上界构造 |
 | 文章 08、09 | Zariski 一般系数下的存在性、一般纤维与轨道维数、微分满秩、从不可约输入到循环分块的归约 |
-| 研究稿 02 | 通用代数、矩阵单位、中心与纤维、一般结合代数上的分类和所有次数的精确词空间维数 |
+| 研究稿 02 | 通用代数、中心与纤维、一般结合代数上的分类和所有次数的精确词空间维数 |
 | 研究稿 03、04 | 周期点计数、固定阶数的一般系数定理、精确稳定周期及其几何应用 |
-| 研究稿 05、06 | 按位置截断后的系数秩检验、对合、图周期、Jacobi 下界和补全算例的其余论证 |
-| 第二个二次式 | 零点与整除的等价性，全部秩和特征多项式的取值分类、幂迹逆问题 |
+| 研究稿 05、06 | 按位置截断后的系数秩检验、图周期、Jacobi 下界和补全算例的其余论证 |
+| 第二个二次式 | $Q\mid R^2$ 时完整的秩和特征多项式分类、幂迹逆问题 |
 
 公理依赖检查不能判定题意翻译是否准确，也不涉及文献原创性。核对假设时以链接中的 Lean 命题为准。

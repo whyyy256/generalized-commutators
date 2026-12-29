@@ -10,19 +10,22 @@ open Matrix Module
 namespace GC
 variable {K : Type*} [Field K] {d l : ℕ}
 
-theorem transpose_sign (K : Type*) [Field K] (l d : ℕ) :
-    ∃ z : ℤˣ, ∀ A : Fin l → Mat K d, alt K l (fun i => (A i)ᵀ) = z • (alt K l A)ᵀ := by
+theorem transpose_exact (K : Type*) [Field K] (l d : ℕ) (A : Fin l → Mat K d) :
+    alt K l (fun i => (A i)ᵀ) = (-1 : ℤˣ)^(l.choose 2) • (alt K l A)ᵀ := by
   induction l with
-  | zero => exact ⟨1,fun A => by simp [expansion,word]⟩
-  | succ l ih =>
-    obtain ⟨z,hz⟩ := ih
-    refine ⟨z * (-1)^l,fun A => ?_⟩
-    rw [left_expansion,mul_smul,← transpose_smul, right_expansion,transpose_sum,Finset.smul_sum]
+  | zero => simp [expansion,word]
+  | succ l hz =>
+    rw [Nat.choose_succ_succ,Nat.choose_one_right,add_comm l (l.choose 2),pow_add,
+      left_expansion,mul_smul,← transpose_smul, right_expansion,transpose_sum,Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [transpose_mul,cof,cof,transpose_smul]
     change (A i)ᵀ * (_ • alt K l (fun j => (rest A i j)ᵀ)) = _
     rw [hz,Units.smul_def,Units.smul_def,Units.smul_def,mul_smul_comm,mul_smul_comm,
       mul_smul_comm,smul_comm,Units.smul_def]
+
+theorem transpose_sign (K : Type*) [Field K] (l d : ℕ) :
+    ∃ z : ℤˣ, ∀ A : Fin l → Mat K d, alt K l (fun i => (A i)ᵀ) = z • (alt K l A)ᵀ :=
+  ⟨_,transpose_exact K l d⟩
 
 private theorem rank_scale (X : Mat K d) (a : K) : (a • X).rank ≤ X.rank := by
   simpa only [smul_mul_assoc,one_mul] using rank_mul_le_right (a • (1 : Mat K d)) X

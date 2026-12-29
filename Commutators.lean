@@ -34,3 +34,8 @@ public import Commutators.Graph
 public import Commutators.Weights
 public import Commutators.Phase
 public import Commutators.Nilpotent
+public import Commutators.Units
+public import Commutators.Identity
+public import Commutators.Divisibility
+public import Commutators.Adjoint
+public import Commutators.Successor
